@@ -1,0 +1,25 @@
+.name {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 70px;
+  line-height: 1;
+  color: var(--color-heading);
+  margin: 0 0 12px;
+  text-align: left;
+  opacity: 1;
+  font-style: normal;
+}
+
+/* Each letter flips/blurs in, staggered via animation-delay (set inline). */
+.letter {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform, filter;
+  animation: global(avNameIn) 0.72s cubic-bezier(0.19, 0.86, 0.28, 1) both;
+}
+
+.space {
+  display: inline-block;
+  width: 0.32em;
+}

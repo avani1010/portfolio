@@ -1,0 +1,6 @@
+/* Page content layer — sits above the fixed backdrops (z-index 0). */
+.page {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-sans);
+}

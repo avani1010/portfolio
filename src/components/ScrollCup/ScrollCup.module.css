@@ -1,0 +1,92 @@
+/*
+ * Coffee-cup scroll indicator (right edge).
+ * The rail fills as you scroll, the cup rides the tip of the fill, the coffee
+ * drains and the steam fades out as you approach the bottom of the page.
+ */
+.indicator {
+  position: fixed;
+  top: 78px;
+  right: 20px;
+  bottom: 30px;
+  z-index: 41;
+  width: 52px;
+  pointer-events: none;
+}
+
+.rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  background: rgba(255, 255, 255, 0.055);
+  border-radius: 5px;
+}
+
+.fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0%;
+  background: linear-gradient(to bottom, #e9f95b, #cdbbff);
+  border-radius: 3px;
+  box-shadow: 0 0 10px rgba(233, 249, 91, 0.6);
+  transition: height 0.1s linear;
+}
+
+.cup {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 56px;
+  transition: top 0.1s linear;
+}
+
+.vapor {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.25s ease;
+}
+
+.wisp {
+  position: absolute;
+  width: 5px;
+  border-radius: 3px;
+  filter: blur(2px);
+  opacity: 0;
+}
+
+.wisp1 {
+  left: 19px;
+  top: 3px;
+  height: 17px;
+  background: linear-gradient(to top, #e9f95b, #f6ffb0);
+  animation: global(avVapor) 4s ease-in-out 0s infinite;
+}
+
+.wisp2 {
+  left: 26px;
+  top: 0px;
+  height: 19px;
+  background: linear-gradient(to top, #ffe9b0, #fff6dc);
+  animation: global(avVapor) 4.8s ease-in-out 1.2s infinite;
+}
+
+.wisp3 {
+  left: 33px;
+  top: 3px;
+  height: 16px;
+  background: linear-gradient(to top, #cdbbff, #ece2ff);
+  animation: global(avVapor) 4.4s ease-in-out 2.4s infinite;
+}
+
+.mug {
+  position: absolute;
+  left: 2px;
+  top: 17px;
+  animation: global(avCupGlow) 5.4s ease-in-out infinite;
+}

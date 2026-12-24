@@ -1,0 +1,32 @@
+/*
+ * Design tokens — the palette and type stacks used across the site.
+ * Change a value here to restyle every component that uses it.
+ */
+:root {
+  /* surfaces */
+  --color-bg: #0a0818;
+  --color-surface-raised: #181138;
+
+  /* text */
+  --color-text: #b9b3cc;
+  --color-heading: #f3f0fb;
+  --color-muted: #8a849c;
+  --color-dim: #6b6483;
+  --color-body-soft: #c7c1da;
+
+  /* accents */
+  --color-accent: #e9f95b; /* electric lime — primary accent */
+  --color-accent-pale: #f6ffb0;
+  --color-lavender: #cdbbff;
+  --color-violet: #c79cf0;
+  --color-magenta: #d431a1;
+
+  /* type */
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-code: 'JetBrains Mono', monospace;
+  /* Display / serif faces are intentionally referenced without a web-font
+     download or fallback, exactly as in the original Claude Design export. */
+  --font-display: Playfair Display;
+  --font-serif: Lora;
+}

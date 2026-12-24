@@ -1,0 +1,59 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  backdrop-filter: blur(12px);
+  background: rgba(10, 8, 24, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--font-mono);
+}
+
+.brand {
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+}
+
+.links {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.link {
+  color: var(--color-muted);
+  /* Note: the original design declared a hover colour (#f3f0fb) here, but it
+     never took effect (inline style won), so it is intentionally omitted to
+     keep the site looking exactly the same. */
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #68f807;
+  border: 1px solid rgba(233, 249, 91, 0.35);
+  padding: 7px 13px;
+  border-radius: 7px;
+  border-color: #0df80059;
+}
+
+.cta:hover {
+  background: rgba(233, 249, 91, 0.1);
+}
+
+.ctaDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0px 0px 8px 0px #f4fa06;
+  animation: global(avTwinkle) 2.2s ease-in-out infinite;
+  background-color: #15cf03;
+}

@@ -1,0 +1,73 @@
+/* Base reset + page-level rules (ported verbatim from the original design). */
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+section[id] {
+  scroll-margin-top: 84px;
+}
+::selection {
+  background: rgba(233, 249, 91, 0.28);
+  color: #fff;
+}
+a {
+  text-decoration: none;
+}
+
+/* Full-height app shell (mirrors the layout the design runtime produced). */
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+#root,
+#root > .app-shell {
+  height: 100%;
+}
+
+/* Progressive-enhancement scroll reveal: content is fully visible by default;
+   only browsers that support scroll-driven animations get the reveal. Never hides via JS. */
+@supports (animation-timeline: view()) {
+  [data-reveal] {
+    animation: avRise both linear;
+    animation-duration: auto;
+    animation-timeline: view();
+    animation-range: entry 0% cover 20%;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0.5cm;
+  }
+  figure,
+  table {
+    break-inside: avoid;
+  }
+  #root,
+  #root > .app-shell {
+    height: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    animation-delay: -99s !important;
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    animation-fill-mode: both !important;
+    animation-play-state: running !important;
+    transition-duration: 0s !important;
+  }
+}

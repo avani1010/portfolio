@@ -1,0 +1,36 @@
+/* Portrait frame — sized like the original 100% × 560px image slot. */
+.slot {
+  width: 100%;
+  height: 560px;
+}
+
+.frameHost {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  vertical-align: top;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.image {
+  position: absolute;
+  display: block;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  object-position: 50% 50%;
+  -webkit-user-drag: none;
+  user-select: none;
+  touch-action: none;
+}

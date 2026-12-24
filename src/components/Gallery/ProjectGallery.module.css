@@ -1,0 +1,153 @@
+/*
+ * Screenshot gallery shown on the right of each project card.
+ * (Originally a shadow-DOM web component, so the page-wide
+ * `* { box-sizing: border-box }` reset is undone here to keep identical sizing.)
+ */
+.host {
+  width: 100%;
+  height: 100%;
+}
+
+.element {
+  display: block;
+  height: 100%;
+}
+
+.wrap,
+.wrap * {
+  box-sizing: content-box;
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 240px;
+  background: #100d26;
+}
+
+.main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #0d0a20;
+}
+
+.mainImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.19, 0.86, 0.28, 1);
+}
+
+.main:hover .mainImage {
+  transform: scale(1.05);
+}
+
+.expand {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font:
+    600 9.5px/1 'Space Mono',
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0a0818;
+  background: #e9f95b;
+  padding: 6px 9px;
+  border-radius: 7px;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: 0.25s;
+  pointer-events: none;
+}
+
+.main:hover .expand {
+  opacity: 1;
+  transform: none;
+}
+
+.ytLink {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  font:
+    600 9.5px/1 'Space Mono',
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(8, 6, 20, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 6px 10px 6px 7px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.ytLink:hover {
+  background: #ff0000;
+  border-color: #ff0000;
+}
+
+.strip {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.strip::-webkit-scrollbar {
+  height: 5px;
+}
+
+.strip::-webkit-scrollbar-thumb {
+  background: rgba(233, 249, 91, 0.3);
+  border-radius: 3px;
+}
+
+.thumb {
+  /* buttons are border-box in the browser's default stylesheet */
+  box-sizing: border-box;
+  position: relative;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: 0.2s;
+  background: #000;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb:hover {
+  opacity: 0.85;
+}
+
+.thumb.active {
+  opacity: 1;
+  border-color: #e9f95b;
+}
