@@ -2,7 +2,7 @@
   "name": "avani-portfolio",
   "private": true,
   "version": "1.0.0",
-  "description": "Avani Bhardwaj — AI Software Engineer portfolio (avani.github.io)",
+  "description": "Avani Bhardwaj — AI Software Engineer portfolio (avani1010.github.io/portfolio)",
   "type": "module",
   "scripts": {
     "dev": "vite",

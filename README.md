@@ -1,4 +1,4 @@
-# avani.github.io
+# portfolio
 
 Personal portfolio of **Avani Bhardwaj**, AI Software Engineer, built with **React 18 + Vite**.
 
@@ -141,7 +141,7 @@ The maths is in `cupMath.js`. Updates are applied directly to the DOM in a
 
 `.github/workflows/deploy.yml` lints, builds and publishes `dist/` on every push to `main`.
 
-The site will be served at **https://avani1010.github.io/avani.github.io/**. Assets use
+The site will be served at **https://avani1010.github.io/portfolio/**. Assets use
 relative paths (`base: './'`), so the same build also works on a custom domain.
 
 **One-time setup:** in the repository go to **Settings → Pages → Build and deployment →
