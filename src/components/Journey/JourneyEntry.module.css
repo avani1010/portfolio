@@ -1,0 +1,179 @@
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 28px;
+  margin-bottom: 44px;
+}
+
+.entry:last-child {
+  margin-bottom: 0;
+}
+
+/* ── icon tile ─────────────────────────────── */
+.iconTile {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--color-surface-raised);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+  z-index: 2;
+}
+
+.iconTile.highlight {
+  border: 1px solid rgba(233, 249, 91, 0.3);
+  box-shadow: 0 0 24px -6px rgba(233, 249, 91, 0.4);
+}
+
+.iconTile.featured {
+  background: linear-gradient(135deg, #3a2470, #181138);
+  border: 1px solid rgba(233, 249, 91, 0.4);
+  box-shadow: 0 0 28px -6px rgba(233, 249, 91, 0.5);
+}
+
+.iconTile.violet {
+  border: 1px solid rgba(152, 93, 199, 0.3);
+  color: var(--color-violet);
+}
+
+.iconTile.lavender {
+  border: 1px solid rgba(205, 187, 255, 0.3);
+  color: var(--color-lavender);
+}
+
+/* ── role card ─────────────────────────────── */
+.card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 24px 26px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.card.highlight {
+  border: 1px solid rgba(233, 249, 91, 0.18);
+  background: rgba(233, 249, 91, 0.035);
+}
+
+.card.featured {
+  border: 1px solid rgba(233, 249, 91, 0.22);
+  padding: 26px 28px;
+  background: radial-gradient(
+    120% 140% at 100% 0%,
+    rgba(233, 249, 91, 0.08),
+    rgba(255, 255, 255, 0.02) 55%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+.featuredInner {
+  position: relative;
+}
+
+.meta {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.period {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-accent);
+  letter-spacing: 0.06em;
+}
+
+.roleTitle {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--color-heading);
+  margin: 0 0 4px;
+}
+
+.card.featured .roleTitle {
+  font-size: 28px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--subtitle-color);
+  margin-bottom: 14px;
+}
+
+.summary {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--summary-color);
+  margin: 0 0 16px;
+  max-width: 60ch;
+}
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.highlightRow {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.marker {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.highlightText {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* ── quote (the shift / the goal) ─────────── */
+.quoteBody {
+  padding: 6px 0;
+}
+
+.quoteLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.quoteLabel.violet {
+  color: var(--color-violet);
+}
+.quoteLabel.lavender {
+  color: var(--color-lavender);
+}
+
+.quote {
+  font-family: var(--font-display);
+  font-size: 27px;
+  line-height: 1.5;
+  color: #e7e3f4;
+  margin: 0;
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+
+.quote.emphasis {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.upright {
+  font-style: normal;
+}

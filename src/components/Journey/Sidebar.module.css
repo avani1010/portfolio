@@ -1,0 +1,135 @@
+.card {
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.experience {
+  border: 1px solid rgba(233, 249, 91, 0.16);
+  background: rgba(233, 249, 91, 0.03);
+}
+
+.education {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 15px;
+}
+
+.heading {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.experienceHeading {
+  composes: heading;
+  color: var(--color-accent);
+}
+
+.educationHeading {
+  composes: heading;
+  color: #c9a3f8;
+  font-weight: 500;
+}
+
+/* company */
+.company {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.companyName {
+  font-size: 14.5px;
+  color: var(--color-heading);
+}
+
+.companyNote {
+  color: #a294d5;
+  font-size: 12px;
+}
+
+.companyLocation {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+/* roles */
+.roles {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  padding-left: 16px;
+  margin-left: 6px;
+}
+
+.period {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-lavender);
+  margin-bottom: 3px;
+}
+
+.roleTitle {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-accent);
+  margin: 0 0 6px;
+  line-height: 1.15;
+}
+
+.roleTitle.withTeam {
+  margin: 0 0 2px;
+}
+
+.team {
+  font-size: 12px;
+  color: var(--color-accent);
+  margin-bottom: 7px;
+}
+
+.roleDescription {
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* education */
+.eduItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.eduItem:not(:last-child) {
+  margin-bottom: 15px;
+}
+
+.eduItem + .eduItem {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 15px;
+}
+
+.degree {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-heading);
+  margin: 0 0 2px;
+  line-height: 1.15;
+}
+
+.school {
+  color: #c5b5f6;
+}

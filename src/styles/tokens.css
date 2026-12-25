@@ -1,0 +1,42 @@
+/*
+ * Design tokens — the palette and type stacks used across the site.
+ * Change a value here to restyle every component that uses it.
+ */
+:root {
+  /* surfaces */
+  --color-bg: #0a0818;
+  --color-surface-raised: #181138;
+
+  /* text */
+  --color-text: #b9b3cc;
+  --color-heading: #f3f0fb;
+  --color-muted: #8a849c;
+  --color-dim: #6b6483;
+  --color-body-soft: #c7c1da;
+
+  /* accents */
+  --color-accent: #e9f95b; /* electric lime — primary accent */
+  --color-accent-pale: #f6ffb0;
+  --color-lavender: #cdbbff;
+  --color-violet: #c79cf0;
+  --color-magenta: #d431a1;
+
+  /* type */
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-code: 'JetBrains Mono', monospace;
+  /* Display + editorial serif (self-hosted, see styles/fonts.css). */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Lora', Georgia, serif;
+
+  /* Intro timing: the hero name + portrait animate in just after the splash.
+     On repeat visits the splash is skipped (see index.html), so they start
+     almost immediately. */
+  --intro-delay: 1650ms;
+  --photo-delay: 1.95s;
+}
+
+:root[data-intro='skip'] {
+  --intro-delay: 150ms;
+  --photo-delay: 0.45s;
+}

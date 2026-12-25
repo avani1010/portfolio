@@ -1,0 +1,89 @@
+.skills {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 44px 32px 56px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 42px;
+  line-height: 1.1;
+  color: var(--color-heading);
+  margin: 0 0 36px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.group {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 22px 24px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.group.accent {
+  border: 1px solid rgba(233, 249, 91, 0.18);
+  background: rgba(233, 249, 91, 0.03);
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 16px;
+}
+
+.groupTitle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--color-body-soft);
+  text-transform: uppercase;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--color-text);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+.group.accent .chip {
+  color: var(--color-accent-pale);
+  border: 1px solid rgba(233, 249, 91, 0.25);
+}
+
+.chip.withIcon {
+  padding: 8px 14px 8px 11px;
+}
+
+.chipIcon {
+  display: block;
+  flex: 0 0 auto;
+  opacity: 1;
+}

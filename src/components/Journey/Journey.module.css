@@ -1,0 +1,85 @@
+.journey {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 44px 32px 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 48px;
+  align-items: start;
+}
+
+.main {
+  min-width: 0;
+}
+
+.header {
+  margin-bottom: 12px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 46px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+  margin: 0 0 14px;
+  max-width: 20ch;
+}
+
+.lead {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #e8e6f1;
+  margin: 0;
+  max-width: 60ch;
+  font-weight: 400;
+}
+
+.timeline {
+  position: relative;
+  margin-top: 56px;
+  padding-left: 0;
+}
+
+/* vertical rail connecting the icons */
+.rail {
+  position: absolute;
+  left: 27px;
+  top: 100px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    #e8fc3380,
+    rgba(205, 187, 255, 0.35) 60%,
+    rgba(152, 93, 199, 0.4)
+  );
+  border-radius: 3px;
+}
+
+/* Empty first row kept from the original layout (adds the top spacing). */
+.leadSpacer {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 28px;
+  margin-bottom: 44px;
+}
+
+.sidebar {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
