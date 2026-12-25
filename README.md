@@ -34,6 +34,7 @@ src/
     terminal.js               hero terminal script + typing speed, footer message
     journey.js                timeline entries, work experience, education
     projects.js               projects, tags, bullets, stack, gallery screenshots
+    screenshots.js            shot() helper: builds card / thumb / lightbox WebP sizes
     skills.js                 toolkit groups and chips (with logos)
     contact.js                contact panel copy + cards
   components/
@@ -56,8 +57,8 @@ src/
     global.css                reset, page rules, scroll-reveal, print
     fonts.css                 self-hosted @font-face rules
   assets/
-    fonts/                    Space Grotesk, Space Mono, JetBrains Mono, Bodoni Moda
-    images/                   portrait + project screenshots
+    fonts/                    Space Grotesk, Space Mono, JetBrains Mono, Playfair, Lora
+    images/                   portrait + project screenshots (full-size PNG sources)
     icons/                    technology logos used in the toolkit
 ```
 
@@ -66,16 +67,16 @@ class names never clash).
 
 ## Common edits
 
-| I want to…                         | Edit                                                                               |
-| ---------------------------------- | ---------------------------------------------------------------------------------- |
-| Change text, links, email          | `src/data/*.js`                                                                    |
-| Add a project                      | append to `src/data/projects.js`, add screenshots to `src/assets/images/projects/` |
-| Add a skill chip                   | `src/data/skills.js` (optional logo in `src/assets/icons/`)                        |
-| Add / reorder a timeline entry     | `src/data/journey.js`                                                              |
-| Change the portrait                | replace `src/assets/images/avani-portrait.png`                                     |
-| Change the terminal lines or speed | `src/data/terminal.js`                                                             |
-| Change brand colours / fonts       | `src/styles/tokens.css`                                                            |
-| Reorder or remove sections         | `src/App.jsx`                                                                      |
+| I want to…                         | Edit                                                                                                                       |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Change text, links, email          | `src/data/*.js`                                                                                                            |
+| Add a project                      | append to `src/data/projects.js`, add PNGs to `src/assets/images/projects/`, list them with `shot('file-name', 'caption')` |
+| Add a skill chip                   | `src/data/skills.js` (optional logo in `src/assets/icons/`)                                                                |
+| Add / reorder a timeline entry     | `src/data/journey.js`                                                                                                      |
+| Change the portrait                | replace `src/assets/images/avani-portrait.png`                                                                             |
+| Change the terminal lines or speed | `src/data/terminal.js`                                                                                                     |
+| Change brand colours / fonts       | `src/styles/tokens.css`                                                                                                    |
+| Reorder or remove sections         | `src/App.jsx`                                                                                                              |
 
 ### Notes for editing styles
 
@@ -88,6 +89,22 @@ class names never clash).
 
 - **Fonts.** Everything is self-hosted from `src/assets/fonts` (Space Grotesk, Space Mono,
   JetBrains Mono, Playfair Display, Lora). No requests go to Google at runtime.
+
+## Images
+
+Keep full-size PNGs in `src/assets/images/`. At build time
+[vite-imagetools](https://github.com/JonasKruckenberg/imagetools) resizes them and converts
+them to WebP, so the originals are never shipped:
+
+| Image               | Shipped as                          | Loaded                        |
+| ------------------- | ----------------------------------- | ----------------------------- |
+| Portrait            | 640px wide WebP (~48 KB)            | immediately, high priority    |
+| Project card image  | 720px tall WebP (~20–55 KB)         | lazily, as you scroll near it |
+| Gallery thumbnail   | 72px tall WebP (<1 KB)              | lazily                        |
+| Lightbox screenshot | up to 1920px wide WebP (~65–125 KB) | when you hover a gallery      |
+
+Sizes are set in `src/data/screenshots.js` and `src/components/Hero/HeroPhoto.jsx`.
+This took the first page load from about 5.3 MB to about 0.5 MB.
 
 ## Splash screen
 

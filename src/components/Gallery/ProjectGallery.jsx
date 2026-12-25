@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Icon from '../icons/Icon';
 import { useLightbox } from './useLightbox';
 import styles from './ProjectGallery.module.css';
@@ -15,19 +15,35 @@ function YouTubeLogo() {
 /**
  * Main screenshot + thumbnail strip. Clicking the main image or a thumbnail
  * opens the shared lightbox.
- * @param {{ items: {src: string, caption?: string}[], videoUrl?: string }} gallery
+ * Hovering the gallery prefetches its full-size lightbox images.
+ * @param {{ items: {src: string, thumb?: string, full?: string, caption?: string}[], videoUrl?: string }} gallery
  */
 export default function ProjectGallery({ gallery }) {
   const { items, videoUrl } = gallery;
   const [current, setCurrent] = useState(0);
   const openLightbox = useLightbox();
+  const prefetched = useRef(false);
+
+  const prefetchFull = () => {
+    if (prefetched.current) return;
+    prefetched.current = true;
+    items.forEach((item) => {
+      if (item.full) new Image().src = item.full;
+    });
+  };
 
   return (
     <div className={styles.host}>
       <div className={styles.element}>
-        <div className={styles.wrap}>
+        <div className={styles.wrap} onPointerEnter={prefetchFull}>
           <div className={styles.main} onClick={() => openLightbox(items, current)}>
-            <img className={styles.mainImage} alt="" src={items[current].src} />
+            <img
+              className={styles.mainImage}
+              alt=""
+              src={items[current].src}
+              loading="lazy"
+              decoding="async"
+            />
             <div className={styles.expand}>
               <Icon name="search" size={12} strokeWidth={2.4} />
               Expand
@@ -58,7 +74,7 @@ export default function ProjectGallery({ gallery }) {
                   openLightbox(items, i);
                 }}
               >
-                <img src={item.src} alt="" />
+                <img src={item.thumb ?? item.src} alt="" loading="lazy" decoding="async" />
               </button>
             ))}
           </div>

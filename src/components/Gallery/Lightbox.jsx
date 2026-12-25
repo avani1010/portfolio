@@ -20,7 +20,7 @@ export default function Lightbox({ shown, on, items, index, onClose, onStep }) {
       <div className={styles.stage}>
         {item && (
           <>
-            <img className={styles.shot} src={item.src} alt={item.caption || ''} />
+            <img className={styles.shot} src={item.full ?? item.src} alt={item.caption || ''} />
             <div className={styles.caption}>
               <b>{`${index + 1} / ${items.length}`}</b>
               {item.caption ? '  ·  ' + item.caption : ''}

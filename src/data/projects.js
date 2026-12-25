@@ -1,16 +1,10 @@
 /**
  * "Things I've built". Each project renders as a card with a screenshot
  * gallery on the right. Add a project by appending an object here and
- * dropping its screenshots into src/assets/images/projects.
+ * dropping its screenshots into src/assets/images/projects, then list them
+ * with shot('<file name without .png>', 'caption').
  */
-import financeOverview from '../assets/images/projects/finance-autopilot-overview.png';
-import financeDcf from '../assets/images/projects/finance-autopilot-dcf-model.png';
-import financeFunding from '../assets/images/projects/finance-autopilot-funding-readiness.png';
-import financeCompetitive from '../assets/images/projects/finance-autopilot-competitive-intel.png';
-import routerDecision from '../assets/images/projects/ticket-router-routing-decision.png';
-import routerTrace from '../assets/images/projects/ticket-router-pipeline-trace.png';
-import jobDashboard from '../assets/images/projects/job-agent-dashboard.png';
-import jobTrace from '../assets/images/projects/job-agent-mcp-trace.png';
+import { shot } from './screenshots';
 
 export const workIntro = {
   eyebrow: '03 - selected work',
@@ -35,10 +29,10 @@ export const projects = [
     gallery: {
       videoUrl: 'https://www.youtube.com/watch?v=2TcihupsvF0',
       items: [
-        { src: financeOverview, caption: 'Overview — equity-investor thesis' },
-        { src: financeDcf, caption: 'DCF scenario model' },
-        { src: financeFunding, caption: 'Funding-readiness scoring' },
-        { src: financeCompetitive, caption: 'Competitive intelligence' },
+        shot('finance-autopilot-overview', 'Overview — equity-investor thesis'),
+        shot('finance-autopilot-dcf-model', 'DCF scenario model'),
+        shot('finance-autopilot-funding-readiness', 'Funding-readiness scoring'),
+        shot('finance-autopilot-competitive-intel', 'Competitive intelligence'),
       ],
     },
   },
@@ -57,8 +51,8 @@ export const projects = [
     stack: ['Python', 'DistilBERT', 'FAISS', 'BM25', 'FastAPI'],
     gallery: {
       items: [
-        { src: routerDecision, caption: 'Incident ticket router — live routing decision' },
-        { src: routerTrace, caption: 'Pipeline trace & dept-RAG vote breakdown' },
+        shot('ticket-router-routing-decision', 'Incident ticket router — live routing decision'),
+        shot('ticket-router-pipeline-trace', 'Pipeline trace & dept-RAG vote breakdown'),
       ],
     },
   },
@@ -77,8 +71,8 @@ export const projects = [
     stack: ['Python', 'MCP Server', 'FastAPI', 'LLM APIs', 'SQLite'],
     gallery: {
       items: [
-        { src: jobDashboard, caption: 'Saved-roles dashboard' },
-        { src: jobTrace, caption: 'Agent run — MCP tool trace' },
+        shot('job-agent-dashboard', 'Saved-roles dashboard'),
+        shot('job-agent-mcp-trace', 'Agent run — MCP tool trace'),
       ],
     },
   },
