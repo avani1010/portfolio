@@ -29,9 +29,11 @@
 
 .link {
   color: var(--color-muted);
-  /* Note: the original design declared a hover colour (#f3f0fb) here, but it
-     never took effect (inline style won), so it is intentionally omitted to
-     keep the site looking exactly the same. */
+  transition: color 0.2s;
+}
+
+.link:hover {
+  color: var(--color-heading);
 }
 
 .cta {
@@ -43,6 +45,7 @@
   padding: 7px 13px;
   border-radius: 7px;
   border-color: #0df80059;
+  transition: background 0.2s;
 }
 
 .cta:hover {

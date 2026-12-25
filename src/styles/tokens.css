@@ -25,8 +25,18 @@
   --font-sans: 'Space Grotesk', system-ui, sans-serif;
   --font-mono: 'Space Mono', monospace;
   --font-code: 'JetBrains Mono', monospace;
-  /* Display / serif faces are intentionally referenced without a web-font
-     download or fallback, exactly as in the original Claude Design export. */
-  --font-display: Playfair Display;
-  --font-serif: Lora;
+  /* Display + editorial serif (self-hosted, see styles/fonts.css). */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Lora', Georgia, serif;
+
+  /* Intro timing: the hero name + portrait animate in just after the splash.
+     On repeat visits the splash is skipped (see index.html), so they start
+     almost immediately. */
+  --intro-delay: 1650ms;
+  --photo-delay: 1.95s;
+}
+
+:root[data-intro='skip'] {
+  --intro-delay: 150ms;
+  --photo-delay: 0.45s;
 }

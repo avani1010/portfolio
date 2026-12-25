@@ -8,8 +8,98 @@
       name="description"
       content="Avani Bhardwaj — AI Software Engineer in Dublin. Backend systems, GenAI, RAG and agentic workflows."
     />
+    <meta name="author" content="Avani Bhardwaj" />
+    <meta name="theme-color" content="#0a0818" />
+    <link rel="canonical" href="%VITE_SITE_URL%" />
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph (LinkedIn, Facebook, Slack, WhatsApp…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Avani Bhardwaj" />
+    <meta property="og:title" content="Avani Bhardwaj — AI Software Engineer" />
+    <meta
+      property="og:description"
+      content="From software engineer to AI engineer. Backend systems, GenAI, RAG and agentic workflows — based in Dublin."
+    />
+    <meta property="og:url" content="%VITE_SITE_URL%" />
+    <meta property="og:image" content="%VITE_SITE_URL%og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Avani Bhardwaj — AI Software Engineer portfolio" />
+    <meta property="og:locale" content="en_IE" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Avani Bhardwaj — AI Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="From software engineer to AI engineer. Backend systems, GenAI, RAG and agentic workflows — based in Dublin."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_URL%og-image.jpg" />
+
+    <!-- Structured data (Google rich results) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Avani Bhardwaj",
+        "jobTitle": "AI Software Engineer",
+        "url": "%VITE_SITE_URL%",
+        "image": "%VITE_SITE_URL%og-image.jpg",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dublin",
+          "addressCountry": "IE"
+        },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "University College Dublin" },
+          { "@type": "CollegeOrUniversity", "name": "Nitte Meenakshi Institute of Technology" }
+        ],
+        "knowsAbout": [
+          "Artificial Intelligence",
+          "LLMs",
+          "RAG",
+          "Agentic workflows",
+          "Backend engineering"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/avani-bhardwaj-11a6b8184/",
+          "https://github.com/avani1010"
+        ]
+      }
+    </script>
+
+    <!-- Show the boot splash only on a visitor's first visit. Runs before the
+         first paint so returning visitors never see it flash. Add ?splash to
+         the URL to force it. -->
+    <script>
+      (function () {
+        try {
+          var forced = /[?&]splash\b/.test(location.search);
+          if (!forced && localStorage.getItem('av-intro-seen')) {
+            document.documentElement.setAttribute('data-intro', 'skip');
+          } else {
+            localStorage.setItem('av-intro-seen', '1');
+          }
+        } catch (e) {
+          /* storage unavailable (private mode etc.) → always show the splash */
+        }
+      })();
+    </script>
   </head>
   <body>
+    <noscript>
+      <p style="color: #f3f0fb; font-family: sans-serif; padding: 24px">
+        Avani Bhardwaj — AI Software Engineer. This site needs JavaScript; you can also reach me at
+        <a href="mailto:bhardwajavani72@gmail.com" style="color: #e9f95b"
+          >bhardwajavani72@gmail.com</a
+        >.
+      </p>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

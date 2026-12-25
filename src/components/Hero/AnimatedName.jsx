@@ -1,8 +1,7 @@
 import styles from './AnimatedName.module.css';
 
-/** Delay before the first letter animates in (just after the splash leaves). */
-const START_DELAY_MS = 1650;
-/** Stagger between consecutive letters (spaces don't count). */
+/** Stagger between consecutive letters (spaces don't count). The start delay
+ *  comes from the --intro-delay CSS variable (shorter on repeat visits). */
 const STAGGER_MS = 55;
 
 /** The hero name, revealed letter by letter. */
@@ -18,12 +17,12 @@ export default function AnimatedName({ text }) {
             </span>
           );
         }
-        const delay = START_DELAY_MS + STAGGER_MS * letterIndex++;
+        const delay = `calc(var(--intro-delay) + ${STAGGER_MS * letterIndex++}ms)`;
         return (
           <span
             key={i}
             className={styles.letter}
-            style={{ animationDelay: `${delay}ms` }}
+            style={{ animationDelay: delay }}
             aria-hidden="true"
           >
             {char}

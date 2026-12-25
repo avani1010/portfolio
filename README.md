@@ -3,10 +3,10 @@
 Personal portfolio of **Avani Bhardwaj**, AI Software Engineer, built with **React 18 + Vite**.
 
 The site was first designed in Claude Design and exported as a single 7 MB self-unpacking
-`index.html`. This repository is a modular port of that export. The rendered page is
-pixel-identical to the original at desktop, tablet and mobile widths, and that includes every
-animation, the terminal typewriter, the project galleries and lightbox, and the coffee-cup
-scroll indicator.
+`index.html`. This repository is a modular port of that export. The port was verified
+pixel-identical to the original before these deliberate improvements were made: self-hosted
+Playfair Display and Lora, working hover states, a first-visit-only splash screen, SEO and
+link-preview metadata, and removal of an unused font.
 
 ## Quick start
 
@@ -86,13 +86,27 @@ class names never clash).
   animation: global(avTwinkle) 2.2s ease-in-out infinite;
   ```
 
-- **Fonts.** _Playfair Display_ and _Lora_ are referenced but, as in the original export, they
-  are not downloaded: they render from the visitor's local fonts or the browser's default serif.
-  Bundling them would change how the site looks, so this was left as-is on purpose.
-- **Hover styles.** The original design declared a few hover states that never actually took
-  effect, because inline styles overrode them: nav link colour, hero contact links, the
-  `./view-work` / `./contact` buttons, and the contact cards. They were left out so the site
-  behaves exactly as before. Comments in the CSS mark where they would go if you want to add them.
+- **Fonts.** Everything is self-hosted from `src/assets/fonts` (Space Grotesk, Space Mono,
+  JetBrains Mono, Playfair Display, Lora). No requests go to Google at runtime.
+
+## Splash screen
+
+The "booting portfolio" splash plays only on a visitor's **first visit**, tracked with the
+`av-intro-seen` key in `localStorage`. A small script in `index.html` runs before the first
+paint, so returning visitors never see a flash of it. On repeat visits the hero name and
+portrait animate in straight away (`--intro-delay` / `--photo-delay` in `tokens.css`).
+
+To see the splash again, add `?splash` to the URL, or clear the site's storage.
+
+## SEO & sharing
+
+- `index.html` holds the title, description, canonical URL, Open Graph and Twitter card tags,
+  and JSON-LD `Person` structured data.
+- `public/og-image.jpg` (1200×630) is the preview image shown when the link is shared.
+- `public/favicon.svg`, `favicon-32.png` and `apple-touch-icon.png` are the site icons.
+- `robots.txt` and `sitemap.xml` are generated at build time (see `vite.config.js`).
+- The site URL used in all of the above comes from **`VITE_SITE_URL` in `.env`**. Change it
+  there if you move to a custom domain (keep the trailing slash).
 
 ## Coffee-cup scroll indicator
 
@@ -109,6 +123,9 @@ The maths is in `cupMath.js`. Updates are applied directly to the DOM in a
 ## Deployment (GitHub Pages)
 
 `.github/workflows/deploy.yml` lints, builds and publishes `dist/` on every push to `main`.
+
+The site will be served at **https://avani1010.github.io/avani.github.io/**. Assets use
+relative paths (`base: './'`), so the same build also works on a custom domain.
 
 **One-time setup:** in the repository go to **Settings → Pages → Build and deployment →
 Source** and select **GitHub Actions**. Do this before merging into `main`: the old setup
